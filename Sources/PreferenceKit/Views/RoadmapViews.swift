@@ -33,12 +33,11 @@ struct RoadmapListView: View {
                                     ? .primary
                                     : .secondary
                                 )
-                                .fixedSize(horizontal: true, vertical: true)
+                                .lineLimit(1)
 
                             Text("#\(item.id)")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: true, vertical: true)
                         }
 
                         HStack(spacing: 1) {
@@ -182,6 +181,22 @@ private struct RoadmapDetailView: View {
             .init(
                 id: 2,
                 title: "Test title 2",
+                description: """
+            # Markdown
+
+            Rendered text
+
+            I am **bold** text, i am *italic*, i am ~not~ there.
+            """,
+                comments: [],
+                openedDate: .now.addingTimeInterval(-3600),
+                lastUpdated: .now,
+                tags: ["My", "Tag", "123"],
+                state: "closed"
+            ),
+            .init(
+                id: 3,
+                title: "Test title 3, which is a super long title and will be closed at some time, after this test is complete",
                 description: """
             # Markdown
 
