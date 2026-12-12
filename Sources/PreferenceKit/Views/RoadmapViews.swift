@@ -197,6 +197,7 @@ private struct RoadmapDetailView: View {
             .init(
                 id: 3,
                 title: "Test title 3, which is a super long title and will be closed at some time, after this test is complete",
+                // swiftlint:disable:previous line_length
                 description: """
             # Markdown
 
