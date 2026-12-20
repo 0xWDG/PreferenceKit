@@ -80,7 +80,8 @@ struct PreferenceKitApplicationInfoSection<PrivacyContent: View>: View {
 
     var body: some View {
         Section {
-            if let changeLog {
+            if let changeLog,
+               !changeLog.isEmpty {
                 NavigationLink(destination: PreferenceKitChangeLogView(changeLog: changeLog)) {
                     Label {
                         Text("Changelog", bundle: Bundle.module)
@@ -104,7 +105,8 @@ struct PreferenceKitApplicationInfoSection<PrivacyContent: View>: View {
                 }
             }
 
-            if let acknowledgments {
+            if let acknowledgments,
+               !acknowledgments.isEmpty {
                 NavigationLink(destination: PreferenceKitAcknowledgementView(entries: acknowledgments)) {
                     Label {
                         Text("Acknowledgements", bundle: Bundle.module)
